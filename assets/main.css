@@ -87,3 +87,17 @@ header h1{font-size:17px;margin:0;font-weight:800;letter-spacing:.5px}.subtitle{
 .memory-actions .memory-delete{color:#ff6478}
 .memory-card>p{font-size:13px;line-height:1.65;white-space:pre-wrap;margin:12px 0 2px}
 .memory-disclaimer{text-align:center;color:var(--mut);font-size:10px;margin:24px 0 8px}
+
+
+/* Compact navigation keeps Memory reachable on phone-sized PWA screens. */
+@media(max-width:720px){
+  .workspace{flex-direction:column;gap:8px}
+  .sidebar{display:flex;width:100%;flex-direction:row;align-items:center;padding:7px;gap:6px;border-radius:14px}
+  .sidebar .new-chat{padding:10px 12px;white-space:nowrap;font-size:11px}
+  .sidebar-label,.sidebar-spacer,.sidebar .appearance,.sidebar .version,.sidebar>.sidebar-item:nth-of-type(2){display:none}
+  .sidebar-item{flex:1;text-align:center;padding:10px 7px;font-size:11px;white-space:nowrap}
+  .chat-panel{flex:1;min-height:0}
+  .memory-page{padding:18px 14px}
+  .memory-editor{padding:14px}
+  .memory-editor-footer select{flex:1}
+}
