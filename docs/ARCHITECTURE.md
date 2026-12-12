@@ -5,7 +5,7 @@
 1. **Presentation** — Dioxus UI and shared CSS. Platform-independent screens, accessibility, responsive layout and theme controls.
 2. **Application core** — conversation/session state, message orchestration, memory policy, reference-file indexing and import/export.
 3. **Provider adapters** — OpenAI-compatible chat transport, streaming decoder, cancellation, retry and provider configuration. Provider secrets must never be embedded in client builds.
-4. **Persistence** — local-first storage for conversations, editable memory and file metadata. Export/import uses a versioned JSON schema.
+4. **Persistence** — the PWA uses IndexedDB (`rexie`) with separate `conversations` and `memories` object stores. The active conversation is restored at startup and saved after each user message; memory records have list/upsert/delete repository operations. Native targets will receive platform-specific adapters later. Export/import uses a versioned JSON schema.
 5. **Optional sync** — Supabase through a server-side boundary with per-user authorization and row-level security. Never ship a Supabase service-role key in desktop/mobile/web clients.
 6. **Platform adapters** — file picker, secure credential storage, app data directory, share sheet and native lifecycle.
 
