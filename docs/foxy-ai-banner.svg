@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="540" viewBox="0 0 1600 540" role="img" aria-labelledby="title desc">
+<title id="title">FOXY AI — your AI workspace</title>
+<desc id="desc">A red geometric fox mark and FOXY AI lettering on a dark futuristic background, with platform symbols.</desc>
+<defs>
+  <linearGradient id="bg" x2="1" y2="1"><stop stop-color="#080b12"/><stop offset=".55" stop-color="#10131d"/><stop offset="1" stop-color="#05070c"/></linearGradient>
+  <linearGradient id="red" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6574"/><stop offset=".5" stop-color="#fa2d48"/><stop offset="1" stop-color="#a90d2b"/></linearGradient>
+  <linearGradient id="silver" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#aab5c8"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#9aa7bc"/></linearGradient>
+  <radialGradient id="halo"><stop stop-color="#fa2d48" stop-opacity=".24"/><stop offset="1" stop-color="#fa2d48" stop-opacity="0"/></radialGradient>
+  <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse"><path d="M48 0H0V48" fill="none" stroke="#71809a" stroke-opacity=".09" stroke-width="1"/></pattern>
+  <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="1600" height="540" fill="url(#bg)"/>
+<rect width="1600" height="540" fill="url(#grid)"/>
+<ellipse cx="820" cy="250" rx="720" ry="330" fill="url(#halo)"/>
+<path d="M-50 430C250 260 400 590 760 405S1260 230 1660 380" fill="none" stroke="#fa2d48" stroke-opacity=".7" stroke-width="2"/>
+<path d="M-60 455C280 290 430 620 780 435S1280 260 1660 410" fill="none" stroke="#a8b6ca" stroke-opacity=".38" stroke-width="1.5"/>
+<path d="M-40 95C300 260 450 -10 790 120S1300 270 1640 90" fill="none" stroke="#fa2d48" stroke-opacity=".35" stroke-width="1.5"/>
+<circle cx="1275" cy="135" r="3" fill="#ff6678" filter="url(#glow)"/><circle cx="340" cy="410" r="3" fill="#fa2d48" filter="url(#glow)"/>
+<g transform="translate(170 120)">
+  <path d="M25 25 155 115 285 25 260 225 155 305 50 225Z" fill="url(#red)" opacity=".98"/>
+  <path d="M25 25 155 115 105 205 50 225Z" fill="#ff7782"/>
+  <path d="M285 25 155 115 205 205 260 225Z" fill="#d91e3d"/>
+  <path d="M50 225 155 305 260 225 205 205 155 245 105 205Z" fill="#f3f5fa"/>
+  <path d="M105 170 150 185 128 204Z" fill="#fff"/>
+  <path d="M205 170 160 185 182 204Z" fill="#fff"/>
+  <path d="M128 204 155 225 182 204 155 245Z" fill="#1a1d27"/>
+  <path d="M25 25 155 115 285 25" fill="none" stroke="#ff9aa4" stroke-opacity=".6" stroke-width="3"/>
+</g>
+<g font-family="Inter,Segoe UI,Arial,sans-serif" font-weight="800">
+  <text x="535" y="280" font-size="132" letter-spacing="3" fill="url(#silver)">FOXY</text>
+  <text x="1115" y="280" font-size="132" letter-spacing="2" fill="url(#red)">AI</text>
+  <text x="545" y="335" font-size="24" letter-spacing="7" fill="#aab5c8" font-weight="500">YOUR INTELLIGENT WORKSPACE</text>
+</g>
+<path d="M545 370H1395" stroke="#fa2d48" stroke-opacity=".65" stroke-width="2"/>
+<g fill="#c6cedb" opacity=".92" font-family="Arial,sans-serif" font-size="20" font-weight="600">
+  <text x="590" y="438">WINDOWS</text><text x="810" y="438">ANDROID</text><text x="1045" y="438">APPLE</text><text x="1230" y="438">LINUX</text>
+</g>
+<g transform="translate(560 405)" fill="none" stroke="#d7deea" stroke-width="3">
+  <path d="M0 0h17v15H0zM21 0h17v15H21zM0 19h17v15H0zM21 19h17v15H21z"/>
+  <path d="M210 2c-8 0-13 6-13 14v12c0 8 5 13 13 13s13-5 13-13V16c0-8-5-14-13-14zM202 0l-5-7M218 0l5-7M197 18h26"/>
+  <path d="M480 5c-10-7-23 0-23 12 0 14 12 24 22 24s22-10 22-24c0-12-13-19-23-12zM480 5c0-8 6-12 13-13"/>
+  <path d="M660 6c-13 0-22 10-22 22 0 14 10 24 22 24s22-10 22-24c0-12-9-22-22-22zM638 27h44M660 6c-9 10-9 36 0 46M660 6c9 10 9 36 0 46"/>
+</g>
+<text x="1540" y="500" text-anchor="end" fill="#758197" font-family="Arial,sans-serif" font-size="14" letter-spacing="3">BUILT WITH RUST · DIOXUS</text>
+</svg>
