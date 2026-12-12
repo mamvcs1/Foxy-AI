@@ -31,7 +31,7 @@ FOXY AI is an AI assistant project designed around one shared Rust/Dioxus applic
 
 The long-term goal is to bring chat, conversation history, local memory and reference files into one private, local-first workspace, with optional online backup.
 
-> **Project status:** early scaffold. The current repository contains the first UI foundation and theme controls. The AI provider, persistent storage, memory, file retrieval and release packages are not implemented yet. See the [platform support notes](docs/PLATFORM_SUPPORT.md) for what is—and is not—verified.
+> **Project status:** PWA is the first delivery target. The repository now includes a web app manifest, service worker, app icon, custom web entry page and a WebAssembly build job. The chat UI is still a prototype; AI provider connectivity, persistent conversations, memory, file retrieval and cloud backup are not implemented. See [PWA setup](docs/PWA.md) and [platform support notes](docs/PLATFORM_SUPPORT.md).
 
 ## Design system
 
@@ -94,34 +94,40 @@ flowchart TD
 
 The application is intended to remain local-first. Online backup is optional and must pass through an authenticated server-side boundary; clients must never contain a Supabase service-role credential.
 
-## Build from source
+## Build the PWA first
 
-You need a Rust toolchain and the Dioxus CLI matching the project's 0.7 line.
+The first target is the installable web app. You need Rust stable, the WebAssembly target and Dioxus CLI 0.7.
 
 ```bash
 git clone https://github.com/mamvcs1/Foxy-AI.git
 cd Foxy-AI
 
+rustup target add wasm32-unknown-unknown
 cargo install dioxus-cli --version 0.7.10 --locked
 
-# Check Rust formatting
-cargo fmt --all -- --check
+# Run locally
+dx serve --platform web
 
-# Start the desktop development build
-dx serve --platform desktop
+# Create a production PWA bundle
+dx build --platform web --release
 ```
 
-The initial CI workflow runs formatting checks and desktop compile checks on Linux, Windows and macOS. Mobile packaging, signed installers and release publishing will be added after the platform adapters are implemented and tested.
+The production output is written to `dist/`. Deploy its contents to an HTTPS static host to enable installation and service-worker offline caching. See [docs/PWA.md](docs/PWA.md) for Android, iOS and desktop installation steps. CI currently checks formatting and builds the WebAssembly PWA artifact; native desktop and mobile targets are intentionally deferred.
 
 ## Repository map
 
 ```text
 src/main.rs                  Dioxus application entry and initial chat UI
 assets/main.css              Shared theme tokens and responsive styling
+index.html                   Custom PWA HTML entry point
+public/manifest.webmanifest  Installable web app manifest
+public/sw.js                 Offline service worker
+public/foxy-icon.svg         PWA application icon
+docs/PWA.md                  PWA build, install and offline notes
 docs/foxy-ai-banner.svg      FOXY AI repository banner
 docs/ARCHITECTURE.md         Application layers and security boundaries
 docs/PLATFORM_SUPPORT.md     Platform targets and compatibility policy
-.github/workflows/ci.yml     GitHub Actions validation workflow
+.github/workflows/ci.yml     PWA build and validation workflow
 ```
 
 ## Development workflow
@@ -165,7 +171,7 @@ FOXY AI پروژه یک دستیار هوش مصنوعی چندسکویی است
 
 هدف نهایی، ساخت یک فضای کاری هوشمند با چت، تاریخچه گفتگو، حافظه محلی و فایل‌های مرجع است؛ همراه با امکان پشتیبان‌گیری آنلاین به‌صورت اختیاری.
 
-> **وضعیت پروژه:** نسخه اولیه اسکلت پروژه است. رابط اولیه و کنترل‌های تم در مخزن قرار دارند؛ اتصال مدل هوش مصنوعی، ذخیره‌سازی پایدار، حافظه، بازیابی فایل‌ها و بسته‌های نصب هنوز پیاده‌سازی نشده‌اند. جزئیات در [وضعیت پلتفرم‌ها](docs/PLATFORM_SUPPORT.md) آمده است.
+> **وضعیت پروژه:** اولویت فعلی ساخت PWA قابل نصب است. فایل manifest، سرویس‌ورکر، آیکون برنامه، صفحه ورودی وب و مرحله Build وب‌اسمبلی به مخزن اضافه شده‌اند. رابط چت هنوز نمونه اولیه است و اتصال مدل، ذخیره دائمی گفتگوها، حافظه، بازیابی فایل و پشتیبان‌گیری آنلاین هنوز پیاده‌سازی نشده‌اند. راهنما در [مستندات PWA](docs/PWA.md) قرار دارد.
 
 ## سیستم طراحی و تم‌ها
 
@@ -220,16 +226,23 @@ docs/PLATFORM_SUPPORT.md     سازگاری سیستم‌عامل‌ها
 .github/workflows/ci.yml     گردش‌کار بررسی خودکار
 ```
 
-## ساخت از سورس
+## ساخت PWA در اولویت
 
 ```bash
 git clone https://github.com/mamvcs1/Foxy-AI.git
 cd Foxy-AI
 
+rustup target add wasm32-unknown-unknown
 cargo install dioxus-cli --version 0.7.10 --locked
-cargo fmt --all -- --check
-dx serve --platform desktop
+
+# اجرای محلی نسخه وب
+dx serve --platform web
+
+# ساخت نسخه انتشار PWA
+dx build --platform web --release
 ```
+
+خروجی در پوشه `dist/` قرار می‌گیرد. برای نصب PWA باید خروجی روی یک میزبان HTTPS منتشر شود. در این مرحله CI فقط قالب‌بندی و Build نسخه وب‌اسمبلی را بررسی می‌کند؛ نسخه‌های دسکتاپ و موبایل به مراحل بعدی موکول شده‌اند.
 
 ## گردش‌کار توسعه
 
