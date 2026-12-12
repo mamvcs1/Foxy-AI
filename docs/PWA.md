@@ -35,8 +35,17 @@ The generated static site is written to `dist/`. Deploy the contents of that dir
 - **iOS / iPadOS Safari:** use Share, then Add to Home Screen.
 - **Desktop Chromium browsers:** use the install icon in the address bar or the browser menu.
 
-The service worker caches the app shell and same-origin GET resources for repeat visits and offline startup after the first successful load. It does not cache API requests or private conversation data.
+The service worker caches the app shell and same-origin GET resources for repeat visits and offline startup after the first successful load. Private conversation data is stored separately in the browser's IndexedDB database and is not placed in the service-worker cache.
+
+## Local data and memory
+
+The PWA uses IndexedDB through the Rust `rexie` crate. The database is named `foxy-ai` and currently has two object stores:
+
+- `conversations`: stores the active conversation snapshot; messages are restored on startup and saved after each user message.
+- `memories`: stores structured, user-editable memory records (`id`, `content`, `category`, `updated_at`). The storage module exposes list, upsert and delete operations for the upcoming Memory screen.
+
+IndexedDB is asynchronous and supports substantially larger structured data than `localStorage`. Data remains on the current browser profile and device. Clearing site data, using private browsing, or losing the device can remove it. This is local persistence, not a backup. Export/import and authenticated encrypted cloud sync are separate future features.
 
 ## Current limitations
 
-This milestone delivers the PWA shell, manifest, app icon, service worker and CI build artifact. The chat screen is still a UI prototype: AI provider connectivity, persistent conversations, local memory, file retrieval and cloud backup are not implemented yet. Offline support for the compiled WASM and all runtime assets must be confirmed against the generated production bundle before calling the PWA release-ready.
+The chat screen is still a UI prototype: AI provider connectivity, assistant responses, the Memory management screen, reference-file retrieval, export/import and cloud backup are not implemented yet. The current conversation persistence and memory repository are PWA-only; native desktop/mobile storage adapters will be added when those targets resume. Offline support for the compiled WASM and all runtime assets must be confirmed against the generated production bundle before calling the PWA release-ready.
