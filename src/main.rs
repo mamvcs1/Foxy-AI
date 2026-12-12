@@ -1,5 +1,7 @@
 use dioxus::prelude::*;
 
+mod storage;
+
 const PALETTES: [(&str, &str); 7] = [
     ("default", "Default"),
     ("lavender", "Lavender"),
@@ -27,10 +29,23 @@ fn App() -> Element {
     let mut draft = use_signal(String::new);
     let mut messages = use_signal(Vec::<String>::new);
 
+    // Restore the last active conversation once when the PWA starts.
+    let restore_messages = messages;
+    let _restore = use_future(move || async move {
+        if let Ok(saved) = storage::load_messages().await {
+            restore_messages.set(saved);
+        }
+    });
+
     let send_message = move |_| {
         let value = draft().trim().to_string();
         if !value.is_empty() {
-            messages.write().push(value);
+            let mut updated = messages();
+            updated.push(value);
+            messages.set(updated.clone());
+            spawn(async move {
+                let _ = storage::save_messages(updated).await;
+            });
             draft.set(String::new());
         }
     };
@@ -57,7 +72,16 @@ fn App() -> Element {
             }
             section { class: "workspace",
                 aside { class: "sidebar",
-                    button { class: "new-chat", onclick: move |_| messages.write().clear(), "+  New chat" }
+                    button {
+                        class: "new-chat",
+                        onclick: move |_| {
+                            messages.set(Vec::new());
+                            spawn(async move {
+                                let _ = storage::save_messages(Vec::new()).await;
+                            });
+                        },
+                        "+  New chat"
+                    }
                     div { class: "sidebar-label", "WORKSPACE" }
                     div { class: "sidebar-item active", "◈  Assistant" }
                     div { class: "sidebar-item", "▤  Reference files" }
@@ -129,7 +153,12 @@ fn App() -> Element {
                                         event.prevent_default();
                                         let value = draft().trim().to_string();
                                         if !value.is_empty() {
-                                            messages.write().push(value);
+                                            let mut updated = messages();
+                                            updated.push(value);
+                                            messages.set(updated.clone());
+                                            spawn(async move {
+                                                let _ = storage::save_messages(updated).await;
+                                            });
                                             draft.set(String::new());
                                         }
                                     }
