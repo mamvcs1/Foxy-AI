@@ -1,0 +1,11 @@
+[application]
+name = "FOXY AI"
+default_platform = "desktop"
+
+[web.app]
+title = "FOXY AI"
+
+[bundle]
+identifier = "ir.foxyhide.foxyai"
+publisher = "mamvcs1"
+short_description = "Cross-platform AI assistant"
