@@ -41,7 +41,6 @@ async fn database() -> Result<rexie::Rexie, String> {
 #[cfg(target_arch = "wasm32")]
 pub async fn load_messages() -> Result<Vec<String>, String> {
     use rexie::TransactionMode;
-    use wasm_bindgen::JsValue;
 
     let db = database().await?;
     let transaction = db
@@ -51,7 +50,7 @@ pub async fn load_messages() -> Result<Vec<String>, String> {
         .store(CONVERSATIONS_STORE)
         .map_err(|error| error.to_string())?;
     let value = store
-        .get(JsValue::from_str("active"))
+        .get(serde_wasm_bindgen::to_value("active").map_err(|error| error.to_string())?)
         .await
         .map_err(|error| error.to_string())?;
     transaction.done().await.map_err(|error| error.to_string())?;
@@ -138,7 +137,6 @@ pub async fn save_memory(memory: MemoryItem) -> Result<(), String> {
 #[cfg(target_arch = "wasm32")]
 pub async fn delete_memory(id: String) -> Result<(), String> {
     use rexie::TransactionMode;
-    use wasm_bindgen::JsValue;
 
     let db = database().await?;
     let transaction = db
@@ -148,7 +146,7 @@ pub async fn delete_memory(id: String) -> Result<(), String> {
         .store(MEMORIES_STORE)
         .map_err(|error| error.to_string())?;
     store
-        .delete(JsValue::from_str(&id))
+        .delete(serde_wasm_bindgen::to_value(&id).map_err(|error| error.to_string())?)
         .await
         .map_err(|error| error.to_string())?;
     transaction.done().await.map_err(|error| error.to_string())
