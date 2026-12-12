@@ -89,7 +89,7 @@ pub async fn save_messages(messages: Vec<String>) -> Result<(), String> {
         .put(&value, None)
         .await
         .map_err(|error| error.to_string())?;
-    transaction.done().await.map_err(|error| error.to_string())
+    transaction.done().await.map(|_| ()).map_err(|error| error.to_string())
 }
 
 /// Return all user-editable memory records.
@@ -136,7 +136,7 @@ pub async fn save_memory(memory: MemoryItem) -> Result<(), String> {
         .put(&value, None)
         .await
         .map_err(|error| error.to_string())?;
-    transaction.done().await.map_err(|error| error.to_string())
+    transaction.done().await.map(|_| ()).map_err(|error| error.to_string())
 }
 
 /// Delete one memory record by ID.
@@ -155,7 +155,7 @@ pub async fn delete_memory(id: String) -> Result<(), String> {
         .delete(serde_wasm_bindgen::to_value(&id).map_err(|error| error.to_string())?)
         .await
         .map_err(|error| error.to_string())?;
-    transaction.done().await.map_err(|error| error.to_string())
+    transaction.done().await.map(|_| ()).map_err(|error| error.to_string())
 }
 
 // Native persistence is intentionally left behind the same API. A native
