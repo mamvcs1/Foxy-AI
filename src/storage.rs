@@ -53,7 +53,10 @@ pub async fn load_messages() -> Result<Vec<String>, String> {
         .get(serde_wasm_bindgen::to_value("active").map_err(|error| error.to_string())?)
         .await
         .map_err(|error| error.to_string())?;
-    transaction\n        .done()\n        .await\n        .map_err(|error| error.to_string())?;
+    transaction
+        .done()
+        .await
+        .map_err(|error| error.to_string())?;
 
     match value {
         Some(value) => {
@@ -105,7 +108,10 @@ pub async fn list_memories() -> Result<Vec<MemoryItem>, String> {
         .get_all(None, None)
         .await
         .map_err(|error| error.to_string())?;
-    transaction\n        .done()\n        .await\n        .map_err(|error| error.to_string())?;
+    transaction
+        .done()
+        .await
+        .map_err(|error| error.to_string())?;
 
     values
         .into_iter()
