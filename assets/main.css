@@ -53,3 +53,37 @@ header h1{font-size:17px;margin:0;font-weight:800;letter-spacing:.5px}.subtitle{
 .composer-hint{text-align:center;color:var(--mut);font-size:10px;margin:8px 0 0}
 @media(max-width:720px){header{height:64px;padding:10px 14px}.workspace{padding:8px;gap:0}.sidebar{display:none}.chat-panel{border-radius:16px}.chat-heading{height:56px;padding:0 16px}.messages{padding:18px 14px}.composer-wrap{padding:10px 10px 14px}.suggestions{gap:6px}.suggestions button{font-size:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Local memory manager */
+.sidebar-item{width:100%;border:0;background:transparent;text-align:left;font:inherit;cursor:pointer}
+.sidebar-item.active{background:var(--panel);color:var(--fg)}
+.memory-count,.memory-list-heading span{margin-left:auto;color:var(--mut);font-size:11px}
+.memory-page{flex:1;min-height:0;overflow:auto;padding:clamp(18px,4vw,42px);max-width:980px;width:100%;margin:0 auto}
+.memory-intro h2{font-size:clamp(22px,3vw,30px);margin:4px 0 8px}
+.memory-intro p{font-size:13px;line-height:1.65;color:var(--mut);max-width:620px;margin:0 0 24px}
+.memory-editor{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:18px}
+.memory-editor h3,.memory-list-heading h3{font-size:14px;margin:0 0 14px}
+.memory-input{display:block;width:100%;resize:vertical;min-height:100px;border:1px solid var(--line);border-radius:12px;padding:12px;background:var(--card);color:var(--fg);outline:none;font-size:13px;line-height:1.6}
+.memory-input:focus{border-color:var(--accent)}
+.memory-editor-footer{display:flex;align-items:center;gap:8px;margin-top:12px;flex-wrap:wrap}
+.memory-editor-footer select{min-width:130px;border:1px solid var(--line);border-radius:10px;padding:9px 11px;background:var(--card);color:var(--fg)}
+.memory-save,.memory-cancel{border:0;border-radius:10px;padding:10px 14px;font-size:12px;font-weight:700}
+.memory-save{margin-left:auto;background:var(--accent);color:var(--on-accent)}
+.memory-save:disabled{opacity:.45;cursor:not-allowed}
+.memory-cancel{background:var(--card);border:1px solid var(--line);color:var(--fg)}
+.memory-status{font-size:12px;color:var(--accent);margin:10px 2px}
+.memory-list-heading{display:flex;align-items:center;margin:24px 2px 12px}
+.memory-list-heading h3{margin:0}
+.memory-empty{border:1px dashed var(--line);border-radius:16px;padding:30px 16px;text-align:center;color:var(--mut)}
+.memory-empty div{font-size:26px;color:var(--accent)}
+.memory-empty p{margin:8px 0 4px;color:var(--fg);font-size:13px}
+.memory-empty span{font-size:11px}
+.memory-card{border:1px solid var(--line);border-radius:15px;background:var(--panel);padding:15px 16px;margin-bottom:10px}
+.memory-card-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.memory-category{font-size:10px;color:var(--accent);font-weight:800;letter-spacing:.5px}
+.memory-actions{display:flex;gap:6px}
+.memory-actions button{border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--fg);padding:6px 9px;font-size:10px}
+.memory-actions .memory-delete{color:#ff6478}
+.memory-card>p{font-size:13px;line-height:1.65;white-space:pre-wrap;margin:12px 0 2px}
+.memory-disclaimer{text-align:center;color:var(--mut);font-size:10px;margin:24px 0 8px}
