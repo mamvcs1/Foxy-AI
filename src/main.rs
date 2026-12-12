@@ -104,6 +104,11 @@ fn App() -> Element {
                             memory_status.set(String::new());
                             spawn(async move {
                                 if let Ok(items) = storage::list_memories().await {
+                                    let next = items.iter()
+                                        .filter_map(|item| item.id.strip_prefix("memory-")?.parse::<u64>().ok())
+                                        .max()
+                                        .unwrap_or(0) + 1;
+                                    next_memory_id.set(next);
                                     memories.set(items);
                                 }
                             });
@@ -225,15 +230,19 @@ fn App() -> Element {
                                 }
                             } else {
                                 for item in memories.read().iter().cloned() {
+                                    let edit_id = item.id.clone();
+                                    let edit_content = item.content.clone();
+                                    let edit_category = item.category.clone();
+                                    let delete_id = item.id.clone();
                                     article { class: "memory-card", key: "{item.id}",
                                         div { class: "memory-card-top",
                                             span { class: "memory-category", "{item.category}" }
                                             div { class: "memory-actions",
                                                 button {
                                                     onclick: move |_| {
-                                                        editing_memory_id.set(Some(item.id.clone()));
-                                                        memory_content.set(item.content.clone());
-                                                        memory_category.set(item.category.clone());
+                                                        editing_memory_id.set(Some(edit_id.clone()));
+                                                        memory_content.set(edit_content.clone());
+                                                        memory_category.set(edit_category.clone());
                                                         memory_status.set(String::new());
                                                     },
                                                     "Edit"
@@ -241,7 +250,7 @@ fn App() -> Element {
                                                 button {
                                                     class: "memory-delete",
                                                     onclick: move |_| {
-                                                        let id = item.id.clone();
+                                                        let id = delete_id.clone();
                                                         spawn(async move {
                                                             match storage::delete_memory(id).await {
                                                                 Ok(()) => {
