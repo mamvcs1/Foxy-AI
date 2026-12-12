@@ -1,9 +1,13 @@
 use dioxus::prelude::*;
 
 const PALETTES: [(&str, &str); 7] = [
-    ("default", "Default"), ("lavender", "Lavender"),
-    ("fuchsia", "Fuchsia"), ("cobalt", "Cobalt"),
-    ("persimmon", "Persimmon"), ("lime", "Lime"), ("butter", "Butter"),
+    ("default", "Default"),
+    ("lavender", "Lavender"),
+    ("fuchsia", "Fuchsia"),
+    ("cobalt", "Cobalt"),
+    ("persimmon", "Persimmon"),
+    ("lime", "Lime"),
+    ("butter", "Butter"),
 ];
 
 fn main() {
